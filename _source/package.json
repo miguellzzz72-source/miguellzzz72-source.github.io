@@ -1,0 +1,13 @@
+{
+  "name": "portfolio-joao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfólio de João Lucas — estático, bilíngue (pt-BR / en) e com tema claro/escuro.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "art": "node scripts/gen-art.mjs",
+    "serve": "node serve.mjs",
+    "start": "node build.mjs && node serve.mjs"
+  }
+}

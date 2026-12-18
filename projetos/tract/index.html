@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tract — João Lucas</title>
+<meta name="description" content="Conciliação de pagamentos e ledger de dupla entrada para marketplaces e PSPs. Sistema de registro para saldos e movimentação de valor: ingere extratos de provedores, concilia contra o ledger com explicação para cada match, isola exceções e fecha o dia com um snapshot assinado e imutável.">
+<meta name="author" content="João Lucas">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://miguellzzz72-source.github.io/projetos/tract/">
+<link rel="alternate" hreflang="pt-BR" href="https://miguellzzz72-source.github.io/projetos/tract/">
+<link rel="alternate" hreflang="en" href="https://miguellzzz72-source.github.io/en/projects/tract/">
+<link rel="alternate" hreflang="x-default" href="https://miguellzzz72-source.github.io/projetos/tract/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="João Lucas">
+<meta property="og:title" content="Tract — João Lucas">
+<meta property="og:description" content="Conciliação de pagamentos e ledger de dupla entrada para marketplaces e PSPs. Sistema de registro para saldos e movimentação de valor: ingere extratos de provedores, concilia contra o ledger com explicação para cada match, isola exceções e fecha o dia com um snapshot assinado e imutável.">
+<meta property="og:url" content="https://miguellzzz72-source.github.io/projetos/tract/">
+<meta property="og:image" content="https://miguellzzz72-source.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tract — João Lucas">
+<meta name="twitter:description" content="Conciliação de pagamentos e ledger de dupla entrada para marketplaces e PSPs. Sistema de registro para saldos e movimentação de valor: ingere extratos de provedores, concilia contra o ledger com explicação para cada match, isola exceções e fecha o dia com um snapshot assinado e imutável.">
+<meta name="twitter:image" content="https://miguellzzz72-source.github.io/assets/img/og.png">
+<meta name="twitter:creator" content="@joao13377">
+<link rel="preload" href="/assets/fonts/geist-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/styles.css">
+<script>
+/* Tema: claro por padrão (ignora o sistema). Escuro só se o visitante escolher. */
+(function(){try{if(localStorage.getItem('jl-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#09090b');}}catch(e){}document.documentElement.classList.add('js');})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Tract","description":"Sistema de registro para saldos e movimentação de valor: ingere extratos de provedores, concilia contra o ledger com explicação para cada match, isola exceções e fecha o dia com um snapshot assinado e imutável.","codeRepository":"https://github.com/miguellzzz72-source/Tract","programmingLanguage":"Go","license":"BSL-1.1","author":{"@type":"Person","name":"João Lucas","url":"https://github.com/miguellzzz72-source"},"keywords":"Go 1.25, PostgreSQL 16+, Double-Entry, Reconciliação, OpenAPI, Prometheus, OpenTelemetry, BSL-1.1"}</script>
+</head>
+<body>
+<a class="skip-link" href="#content">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="frame header-frame">
+    <a class="logo" href="/" aria-label="João Lucas — Início"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 240" fill="currentColor" aria-hidden="true" focusable="false"><rect x="48" y="0" width="48" height="48"/><rect x="96" y="0" width="48" height="48"/><rect x="144" y="0" width="48" height="48"/><rect x="144" y="48" width="48" height="48"/><rect x="144" y="96" width="48" height="48"/><rect x="0" y="144" width="48" height="48"/><rect x="144" y="144" width="48" height="48"/><rect x="48" y="192" width="48" height="48"/><rect x="96" y="192" width="48" height="48"/><rect x="240" y="0" width="48" height="48"/><rect x="240" y="48" width="48" height="48"/><rect x="240" y="96" width="48" height="48"/><rect x="240" y="144" width="48" height="48"/><rect x="240" y="192" width="48" height="48"/><rect x="288" y="192" width="48" height="48"/><rect x="336" y="192" width="48" height="48"/><rect x="384" y="192" width="48" height="48"/></svg></a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="/#projects">Projetos</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#journey">Jornada</a>
+      <a href="https://github.com/miguellzzz72-source" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div class="header-actions">
+      <span class="header-sep" aria-hidden="true"></span>
+      <button class="cmd-trigger" type="button" data-cmd-open aria-label="Abrir busca (Ctrl+K)" aria-haspopup="dialog">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg><span>Buscar…</span><kbd data-kbd-mod>Ctrl</kbd><kbd>K</kbd>
+      </button>
+      <div class="lang-switch" role="group" aria-label="Idioma">
+        <a href="/projetos/tract/" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a>
+        <a href="/en/projects/tract/" hreflang="en" lang="en">EN</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">
+        <span class="tt-track"><svg class="tt-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><svg class="tt-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="tt-knob"></span></span>
+      </button>
+      <a class="gh-pill" href="https://github.com/miguellzzz72-source" target="_blank" rel="noopener" aria-label="Estrelas no GitHub: 10" title="Estrelas no GitHub">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>10</span>
+      </a>
+    </div>
+  </div>
+</header>
+<main id="content">
+  <div class="frame">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/#projects"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg> Projetos</a>
+      <span class="slash">/</span>
+      <span>Tract</span>
+    </nav>
+    <header class="proj-hero">
+      <div class="proj-kicker"><span>Fintech · Ledger</span></div>
+      <h1><span class="icon-box proj-hero-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M12 13h5M12 16h5"/></svg></span>Tract</h1>
+      <p class="proj-hero-tagline">Conciliação de pagamentos e ledger de dupla entrada para marketplaces e PSPs.</p>
+      <div class="tags proj-hero-tags"><span class="tag">Go 1.25</span><span class="tag">PostgreSQL 16+</span><span class="tag">Double-Entry</span><span class="tag">Reconciliação</span><span class="tag">OpenAPI</span><span class="tag">Prometheus</span><span class="tag">OpenTelemetry</span><span class="tag">BSL-1.1</span></div>
+      <div class="proj-hero-actions">
+        <a class="btn btn--primary" href="https://github.com/miguellzzz72-source/Tract" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> Ver no GitHub <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="btn" href="https://tractledger.pages.dev" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg> Abrir site <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+      <dl class="proj-meta">
+        <div><dt>Linguagem</dt><dd>Go</dd></div>
+        <div><dt>Licença</dt><dd>BSL-1.1</dd></div>
+        <div><dt>Estrelas</dt><dd>3</dd></div>
+        <div><dt>Ano</dt><dd>2026</dd></div>
+      </dl>
+    </header>
+    <div class="proj-cover" aria-hidden="true">
+      <span class="cv-tag cv-tl">Projeto 04 / 05</span>
+      <span class="cv-tag cv-tr">Open source</span>
+      <span class="proj-cover-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 9v11M12 13h5M12 16h5"/></svg></span>
+      <span class="cv-tag cv-bl">Go · BSL-1.1</span>
+      <span class="cv-tag cv-br">768 × 230</span>
+    </div>
+    <div class="proj-content">
+      <section class="proj-block reveal">
+        <h2>Visão geral</h2>
+        <p>Toda movimentação cai em um ledger de dupla entrada que continua correto, auditável e entediante. O Tract ingere extratos de provedores, concilia contra o seu ledger com uma explicação para cada match, isola o que não reconcilia e fecha o dia com um snapshot assinado e imutável.</p><p>Por baixo, é um serviço headless: API HTTP, worker em background e PostgreSQL para cada fato financeiro. Não é um processador de pagamentos nem custodiantes de fundos — é o sistema de registro que impõe invariantes de dupla entrada, serializa escritas concorrentes e mantém histórico imutável do que aconteceu.</p>
+      </section>
+      <section class="proj-block reveal">
+        <h2>O que ele faz</h2>
+        <ol class="feature-list">
+          <li><span class="f-num">01</span><p><strong>Ledger de dupla entrada.</strong> Dinheiro em big.Int com precisão explícita, histórico imutável e hash chain SHA-256 opcional para detectar adulteração.</p></li>
+          <li><span class="f-num">02</span><p><strong>Motor de workflows duráveis.</strong> Journal, retry, compensação e retomada após kill — com uma DSL financeira que compila e valida antes de tocar em dinheiro, editável como grafo em /studio.</p></li>
+          <li><span class="f-num">03</span><p><strong>Conciliação automática.</strong> Ingestão universal (arquivo, conector ou webhook), matching com explicação para cada par e exceções tratadas como findings, não contagens.</p></li>
+          <li><span class="f-num">04</span><p><strong>Fechamento diário assinado.</strong> Snapshot imutável em vez de recálculo; resoluções preparam o lançamento, mas nunca o postam sozinhas.</p></li>
+          <li><span class="f-num">05</span><p><strong>Conectividade com provedores.</strong> Um contrato Provider normalizado, erros classificados e webhooks verificados — com adaptador AbacatePay.</p></li>
+          <li><span class="f-num">06</span><p><strong>Superfície operacional.</strong> Contrato OpenAPI, métricas Prometheus, traces OpenTelemetry e CLI.</p></li>
+        </ol>
+      </section>
+      <section class="proj-block reveal">
+        <h2>Stack</h2>
+        <div class="tags" style="margin-top:0"><span class="tag">Go 1.25</span><span class="tag">PostgreSQL 16+</span><span class="tag">Double-Entry</span><span class="tag">Reconciliação</span><span class="tag">OpenAPI</span><span class="tag">Prometheus</span><span class="tag">OpenTelemetry</span><span class="tag">BSL-1.1</span></div>
+      </section>
+      <section class="proj-block reveal">
+        <h2>Links</h2>
+        <div class="proj-links">
+          <a class="proj-link-row" href="https://github.com/miguellzzz72-source/Tract" target="_blank" rel="noopener">
+            <span class="icon-box plr-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>
+            <span class="plr-main"><span class="plr-name">Tract</span><span class="plr-desc">github.com/miguellzzz72-source/Tract</span></span>
+            <svg class="plr-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="proj-link-row" href="https://tractledger.pages.dev" target="_blank" rel="noopener">
+            <span class="icon-box plr-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+            <span class="plr-main"><span class="plr-name">tractledger.pages.dev</span><span class="plr-desc">tractledger.pages.dev</span></span>
+            <svg class="plr-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </section>
+    </div>
+    <nav class="proj-prevnext" aria-label="Todos os projetos">
+      <a class="pn-link" href="/projetos/vantor/"><span class="pn-dir">← Projeto anterior</span><span class="pn-title">Vantor</span></a>
+      <a class="pn-link" href="/projetos/wayline/"><span class="pn-dir">Próximo projeto →</span><span class="pn-title">wayline</span></a>
+    </nav>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="frame footer-frame">
+    <div class="footer-brand"><strong>João Lucas</strong><span>Desenvolvedor de software · Conceição dos Ouros, MG</span></div>
+    <dl class="footer-meta">
+      <div class="footer-cell"><dt>Feito por</dt><dd><a href="https://github.com/miguellzzz72-source" target="_blank" rel="noopener">@miguellzzz72-source</a></dd></div>
+      <div class="footer-cell"><dt>Idiomas</dt><dd>Português <span class="sep-dot">·</span> English</dd></div>
+      <div class="footer-cell"><dt>Stack</dt><dd>HTML <span class="sep-dot">·</span> CSS <span class="sep-dot">·</span> JS puro (zero dependências)</dd></div>
+      <div class="footer-cell"><dt>Fontes</dt><dd>Geist <span class="sep-dot">·</span> Geist Mono <span class="sep-dot">·</span> Geist Serif</dd></div>
+      <div class="footer-cell"><dt>Código</dt><dd><a href="https://github.com/miguellzzz72-source/miguellzzz72-source.github.io" target="_blank" rel="noopener">GitHub</a></dd></div>
+      <div class="footer-cell"><dt>Licença</dt><dd>MIT</dd></div>
+      <div class="footer-cell"><dt>Inspirado em</dt><dd><a href="https://chanhdai.com" target="_blank" rel="noopener">chanhdai.com</a></dd></div>
+      <div class="footer-cell"><dt>Contato</dt><dd><a href="https://github.com/miguellzzz72-source" target="_blank" rel="noopener">GitHub</a> <span class="sep-dot">·</span> <a href="https://x.com/joao13377" target="_blank" rel="noopener">X</a> <span class="sep-dot">·</span> <a href="mailto:j4633705@gmail.com">E-mail</a></dd></div>
+      <div class="footer-cell"><dt>Local</dt><dd>Conceição dos Ouros, MG – Brasil</dd></div>
+      <div class="footer-cell"><dt>Status</dt><dd>Construindo e aprendendo</dd></div>
+      <div class="footer-cell"><dt>Idioma padrão</dt><dd>Português (pt-BR)</dd></div>
+      <div class="footer-cell"><dt>Ano</dt><dd>2026</dd></div>
+    </dl>
+    <div class="footer-sky">
+      <span class="handwritten">valeu pela visita!<svg class="ink-arrow" viewBox="0 0 36 36" aria-hidden="true"><path d="M32 4C20 5 10 12 7 29"/><path d="M2 22l5 7 7-5"/></svg></span>
+      <svg class="skyline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+  <defs>
+    <pattern id="skyHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" class="sky-hatch-bg"/>
+      <line x1="0" y1="0" x2="0" y2="6" class="sky-hatch-line"/>
+    </pattern>
+  </defs>
+  <line x1="0" y1="150" x2="1280" y2="150" class="sky-ground"/>
+  <g class="sky-buildings">
+    <rect x="40" y="110" width="50" height="40" class="sky-block is-hatched"/>
+    <rect x="115" y="119" width="56" height="31" class="sky-block"/>
+    <rect x="128" y="95" width="26" height="24" class="sky-block is-hatched"/>
+    <rect x="204" y="124" width="42" height="26" class="sky-block is-hatched"/>
+    <rect x="209" y="78" width="36" height="46" class="sky-block"/>
+    <rect x="214" y="44" width="15" height="34" class="sky-block is-hatched"/>
+    <rect x="279" y="116" width="40" height="34" class="sky-block is-hatched"/>
+    <rect x="287" y="93" width="15" height="23" class="sky-block"/>
+    <rect x="281" y="64" width="32" height="29" class="sky-block is-hatched"/>
+    <rect x="287" y="49" width="33" height="15" class="sky-block is-hatched"/>
+    <rect x="281" y="25" width="29" height="24" class="sky-block"/>
+    <rect x="336" y="126" width="43" height="24" class="sky-block is-hatched"/>
+    <rect x="342" y="112" width="32" height="14" class="sky-block is-hatched"/>
+    <rect x="413" y="128" width="22" height="22" class="sky-block"/>
+    <rect x="407" y="92" width="39" height="36" class="sky-block is-hatched"/>
+    <rect x="407" y="71" width="34" height="21" class="sky-block is-hatched"/>
+    <rect x="407" y="44" width="41" height="27" class="sky-block"/>
+    <rect x="403" y="25" width="42" height="19" class="sky-block is-hatched"/>
+    <rect x="407" y="2" width="30" height="23" class="sky-block is-hatched"/>
+    <rect x="480" y="115" width="22" height="35" class="sky-block"/>
+    <rect x="485" y="84" width="14" height="31" class="sky-block is-hatched"/>
+    <rect x="479" y="40" width="31" height="44" class="sky-block is-hatched"/>
+    <rect x="543" y="113" width="43" height="37" class="sky-block"/>
+    <rect x="547" y="81" width="24" height="32" class="sky-block is-hatched"/>
+    <rect x="546" y="65" width="26" height="16" class="sky-block is-hatched"/>
+    <rect x="611" y="115" width="64" height="35" class="sky-block"/>
+    <rect x="692" y="117" width="41" height="33" class="sky-block is-hatched"/>
+    <rect x="691" y="83" width="35" height="34" class="sky-block is-hatched"/>
+    <rect x="693" y="68" width="39" height="15" class="sky-block"/>
+    <rect x="755" y="116" width="33" height="34" class="sky-block is-hatched"/>
+    <rect x="754" y="76" width="40" height="40" class="sky-block is-hatched"/>
+    <rect x="747" y="56" width="39" height="20" class="sky-block"/>
+    <rect x="748" y="45" width="43" height="11" class="sky-block is-hatched"/>
+    <rect x="824" y="117" width="62" height="33" class="sky-block is-hatched"/>
+    <rect x="836" y="87" width="46" height="30" class="sky-block"/>
+    <rect x="828" y="50" width="59" height="37" class="sky-block is-hatched"/>
+    <rect x="906" y="135" width="65" height="15" class="sky-block is-hatched"/>
+    <rect x="906" y="88" width="62" height="47" class="sky-block"/>
+    <rect x="986" y="118" width="53" height="32" class="sky-block is-hatched"/>
+    <rect x="989" y="82" width="50" height="36" class="sky-block is-hatched"/>
+    <rect x="994" y="58" width="36" height="24" class="sky-block"/>
+    <rect x="987" y="21" width="46" height="37" class="sky-block is-hatched"/>
+    <rect x="1060" y="132" width="53" height="18" class="sky-block is-hatched"/>
+    <rect x="1062" y="105" width="40" height="27" class="sky-block"/>
+    <rect x="1063" y="90" width="44" height="15" class="sky-block is-hatched"/>
+    <rect x="1063" y="72" width="50" height="18" class="sky-block is-hatched"/>
+    <rect x="1128" y="133" width="47" height="17" class="sky-block"/>
+    <rect x="1130" y="93" width="34" height="40" class="sky-block is-hatched"/>
+    <rect x="1139" y="78" width="21" height="15" class="sky-block is-hatched"/>
+    <rect x="1136" y="46" width="33" height="32" class="sky-block"/>
+  </g>
+  <g class="sky-dim">
+    <line x1="20" y1="180" x2="1260" y2="180"/>
+    <line x1="20" y1="175" x2="20" y2="185"/>
+    <line x1="1260" y1="175" x2="1260" y2="185"/>
+    <text x="640" y="184">1280</text>
+  </g>
+</svg>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 João Lucas. Feito com código, café e curiosidade.</span>
+      <span>João Lucas · miguellzzz72-source</span>
+    </div>
+  </div>
+</footer>
+<button class="to-top" type="button" id="toTop" aria-label="Voltar ao topo" title="Voltar ao topo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="cmd-overlay" id="cmdOverlay" hidden>
+  <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Abrir busca (Ctrl+K)">
+    <div class="cmd-input-row">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="Digite um comando ou busque…" autocomplete="off" spellcheck="false" aria-controls="cmdList">
+      <span class="cmd-esc">Esc</span>
+    </div>
+    <div class="cmd-list" id="cmdList" role="listbox"></div>
+    <div class="cmd-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+      <span><kbd>↵</kbd> abrir</span>
+      <span><kbd>esc</kbd> fechar</span>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="appData">{"lang":"pt","locale":"pt-BR","tz":"America/Sao_Paulo","greeting":["Bom dia","Boa tarde","Boa noite"],"contribTip":{"zero":"Nenhuma contribuição em {d}","one":"1 contribuição em {d}","many":"{n} contribuições em {d}"},"copied":"E-mail copiado!","empty":"Nada encontrado.","email":"j4633705@gmail.com","icons":{"home":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z\"/>\u003c/svg>","layers":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"m12 2 9 5-9 5-9-5 9-5z\"/>\u003cpath d=\"m3 12 9 5 9-5\"/>\u003cpath d=\"m3 17 9 5 9-5\"/>\u003c/svg>","map":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z\"/>\u003cpath d=\"M9 4v14M15 6v14\"/>\u003c/svg>","terminal":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"m4 17 6-6-6-6M12 19h8\"/>\u003c/svg>","book":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20\"/>\u003cpath d=\"M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z\"/>\u003c/svg>","mail":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/>\u003cpath d=\"m3 7 9 6 9-6\"/>\u003c/svg>","robot":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"4\" y=\"8\" width=\"16\" height=\"12\" rx=\"2\"/>\u003cpath d=\"M12 8V5\"/>\u003ccircle cx=\"12\" cy=\"3.5\" r=\"1\"/>\u003cpath d=\"M9 12.5v2M15 12.5v2M9 17h6\"/>\u003c/svg>","pulse":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>\u003c/svg>","ledger":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/>\u003cpath d=\"M3 9h18M8 9v11M12 13h5M12 16h5\"/>\u003c/svg>","network":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"6\" cy=\"6\" r=\"2.5\"/>\u003ccircle cx=\"18\" cy=\"6\" r=\"2.5\"/>\u003ccircle cx=\"12\" cy=\"18\" r=\"2.5\"/>\u003cpath d=\"M8.5 6h7M7.4 8.2l3.5 7.6M16.6 8.2 13.1 15.8\"/>\u003c/svg>","sun":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"12\" cy=\"12\" r=\"4\"/>\u003cpath d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41\"/>\u003c/svg>","globe":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9\"/>\u003cpath d=\"M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18\"/>\u003c/svg>","copy":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003crect x=\"9\" y=\"9\" width=\"11\" height=\"11\" rx=\"2\"/>\u003cpath d=\"M5 15V5a2 2 0 0 1 2-2h10\"/>\u003c/svg>","github":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12\"/>\u003c/svg>","x":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z\"/>\u003c/svg>","code":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\u003cpath d=\"m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16\"/>\u003c/svg>"},"cmds":[{"group":"Navegar","icon":"home","label":"Início","href":"/"},{"group":"Navegar","icon":"layers","label":"Ir para Projetos","href":"/#projects"},{"group":"Navegar","icon":"map","label":"Ir para Stack","href":"/#stack"},{"group":"Navegar","icon":"terminal","label":"Ir para Jornada","href":"/#journey"},{"group":"Navegar","icon":"book","label":"Ir para Educação","href":"/#education"},{"group":"Navegar","icon":"mail","label":"Ir para Contato","href":"/#contact"},{"group":"Navegar","icon":"layers","label":"Todos os projetos","href":"/#projects"},{"group":"Projetos","icon":"robot","label":"Aegon — Physical AI · Benchmark","hint":"Python","href":"/projetos/aegon/"},{"group":"Projetos","icon":"layers","label":"CrawlOS — Durable Execution · Python","hint":"Python","href":"/projetos/crawlos/"},{"group":"Projetos","icon":"pulse","label":"Vantor — AI Observability · Evals","hint":"Rust","href":"/projetos/vantor/"},{"group":"Projetos","icon":"ledger","label":"Tract — Fintech · Ledger","hint":"Go","href":"/projetos/tract/"},{"group":"Projetos","icon":"network","label":"wayline — DNS · Dependency Intelligence","hint":"Rust","href":"/projetos/wayline/"},{"group":"Ações","icon":"sun","label":"Alternar tema (claro / escuro)","action":"theme","hint":"T"},{"group":"Ações","icon":"globe","label":"Switch to English","href":"/en/projects/tract/","hint":"EN"},{"group":"Ações","icon":"copy","label":"Copiar e-mail","action":"copy-email","hint":"j4633705@gmail.com"},{"group":"Links","icon":"github","label":"Abrir GitHub","href":"https://github.com/miguellzzz72-source","external":true},{"group":"Links","icon":"x","label":"Abrir X / Twitter","href":"https://x.com/joao13377","external":true},{"group":"Links","icon":"code","label":"Código do site no GitHub","href":"https://github.com/miguellzzz72-source/miguellzzz72-source.github.io","external":true}]}</script>
+<script src="/assets/js/contributions.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# João Lucas — Desenvolvedor de Software · IA Aplicada
+
+> Portfolio of João Lucas, 13-year-old software developer from Conceição dos Ouros, Brazil. Open-source projects in Go, Python, Rust, TypeScript and PostgreSQL: Aegon, CrawlOS, Vantor, Tract and wayline.
+
+## Páginas / Pages
+
+- [Início (pt-BR)](https://miguellzzz72-source.github.io/): portfólio em português — projetos, stack, jornada e contato.
+- [Home (en)](https://miguellzzz72-source.github.io/en/): English version of the portfolio — projects, stack, journey and contact.
+
+## Projetos / Projects
+
+- [Aegon](https://miguellzzz72-source.github.io/projetos/aegon/): Infraestrutura de avaliação para IA Física. (Python, MIT) — https://github.com/miguellzzz72-source/Aegon
+- [CrawlOS](https://miguellzzz72-source.github.io/projetos/crawlos/): Execução durável para Python. Sem orquestrador, sem broker, sem infraestrutura extra. (Python, MIT) — https://github.com/miguellzzz72-source/CrawlOS
+- [Vantor](https://miguellzzz72-source.github.io/projetos/vantor/): Observabilidade e avaliação para aplicações de IA. (Rust, MIT) — https://github.com/miguellzzz72-source/vantor
+- [Tract](https://miguellzzz72-source.github.io/projetos/tract/): Conciliação de pagamentos e ledger de dupla entrada para marketplaces e PSPs. (Go, BSL-1.1) — https://github.com/miguellzzz72-source/Tract
+- [wayline](https://miguellzzz72-source.github.io/projetos/wayline/): Saiba o que quebrou — e por quê. Inteligência de dependências para DNS e infraestrutura. (Rust, Apache-2.0) — https://github.com/miguellzzz72-source/wayline
+
+## Links
+
+- GitHub: https://github.com/miguellzzz72-source
+- X / Twitter: https://x.com/joao13377
+- E-mail: j4633705@gmail.com
+- Código do site: https://github.com/miguellzzz72-source/miguellzzz72-source.github.io
