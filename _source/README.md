@@ -1,6 +1,6 @@
 # Portfólio — João Lucas
 
-Portfólio pessoal de **João Lucas** ([@miguellzzz72-source](https://github.com/miguellzzz72-source)), adaptado a partir do clone do design do [chanhdai.com](https://chanhdai.com) (`C:\Users\davif\chanhdai-clone`) e reconstruído do zero como site **100% estático**, sem framework e sem dependências.
+Portfólio pessoal de **João Lucas** ([@miguellzzz72-source](https://github.com/miguellzzz72-source)), inspirado no design de [@iamncdai](https://x.com/iamncdai) (`C:\Users\davif\chanhdai-clone`) e reconstruído do zero como site **100% estático**, sem framework e sem dependências.
 
 - **Bilíngue**: português (padrão, em `/`) e inglês (em `/en/`), com troca pelo botão `PT | EN` no header.
 - **Tema**: claro por padrão (branco) e escuro opcional, no botão discreto de toggle no header; a escolha fica salva no `localStorage` (`jl-theme`).
@@ -77,6 +77,6 @@ O repositório já inclui `vercel.json` (cache longo para `/assets/*`). Para pub
 
 ## Créditos
 
-- Design inspirado em [chanhdai.com](https://chanhdai.com) (Chánh Đại) — estrutura, tipografia e estética "blueprint" reinterpretadas com conteúdo e artes próprios.
+- Design inspirado em [@iamncdai](https://x.com/iamncdai) (Chánh Đại) — estrutura, tipografia e estética "blueprint" reinterpretadas com conteúdo e artes próprios.
 - Fontes: [Geist](https://vercel.com/font) (Sans, Mono, Serif) e Dai Viet (anotações à mão), licenças abertas (OFL).
 - Avatar e dados: [GitHub](https://github.com/miguellzzz72-source).
