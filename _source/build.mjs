@@ -41,7 +41,7 @@ function rmrf(p) {
   fs.rmSync(p, { recursive: true, force: true });
 }
 function write(rel, content) {
-  const dest = path.join(OUT, rel);
+  const dest = path.join(BUILD, rel);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, content);
   return dest;
@@ -68,11 +68,22 @@ function walk(dir, base = dir) {
 // ---------------------------------------------------------------------------
 // Build
 // ---------------------------------------------------------------------------
-rmrf(OUT);
-fs.mkdirSync(OUT, { recursive: true });
+// O build sempre acontece numa pasta temporária própria. Só depois os arquivos
+// são copiados para o destino — assim `--out <pasta>` nunca apaga nada que já
+// exista no destino (ex.: `node build.mjs --out ..` dentro de `_source/`).
+if (path.resolve(OUT) === path.resolve(ROOT)) {
+  throw new Error('--out não pode apontar para a própria pasta do gerador.');
+}
+if (path.resolve(OUT) === path.parse(path.resolve(OUT)).root) {
+  throw new Error('--out não pode apontar para a raiz do disco.');
+}
+const DEFAULT_OUT = path.resolve(ROOT, 'dist');
+const BUILD = path.join(ROOT, '.build-tmp');
+rmrf(BUILD);
+fs.mkdirSync(BUILD, { recursive: true });
 
 // 1) assets estáticos
-copyDir(ASSETS, path.join(OUT, 'assets'));
+copyDir(ASSETS, path.join(BUILD, 'assets'));
 write('assets/css/styles.css', fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8'));
 
 // 2) dados das contribuições para o heatmap
@@ -214,12 +225,23 @@ write(
 );
 
 // ---------------------------------------------------------------------------
+// Publicação no destino final
+// ---------------------------------------------------------------------------
+const files = walk(BUILD);
+let bytes = 0;
+for (const f of files) bytes += fs.statSync(path.join(BUILD, f)).size;
+
+if (path.resolve(OUT) === DEFAULT_OUT) {
+  // destino padrão (dist/): pode ser recriado do zero com segurança
+  rmrf(OUT);
+}
+copyDir(BUILD, OUT);
+rmrf(BUILD);
+
+// ---------------------------------------------------------------------------
 // Relatório
 // ---------------------------------------------------------------------------
-const files = walk(OUT);
-let bytes = 0;
-for (const f of files) bytes += fs.statSync(path.join(OUT, f)).size;
-console.log(`dist gerado em ${OUT}`);
+console.log(`site gerado em ${OUT}`);
 console.log(`  ${files.length} arquivos, ${(bytes / 1024).toFixed(1)} KB`);
 console.log(`  contribuições: ${fmt(totalContrib, 'pt-BR')} (${firstDate} → ${lastDate})`);
 console.log(`  páginas: ${pages.length}`);
