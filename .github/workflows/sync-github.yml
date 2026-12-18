@@ -1,0 +1,66 @@
+name: Sync GitHub → portfólio
+
+# Atualiza sozinho os dados do GitHub usados pelo site:
+#   - perfil (seguidores, repos públicos), estrelas, forks e contribuições (heatmap)
+#   - projetos em destaque (estrelas, licença, linguagem, demo, data de atualização)
+#   - "Outros repositórios" (repositórios novos aparecem sozinhos; os que saírem somem)
+#   - linguagens por bytes de código e avatar (se a foto do GitHub mudar)
+# Depois regera o site na raiz do repositório e faz commit — o GitHub Pages
+# republica automaticamente. Nada disso precisa de ação manual.
+
+on:
+  schedule:
+    - cron: "23 6 * * *" # todo dia às 03:23 (horário de Brasília)
+  push:
+    branches: [main]
+    paths:
+      - "_source/src/content.mjs"
+      - "_source/src/render.mjs"
+      - "_source/src/styles.css"
+      - "_source/src/icons.mjs"
+      - "_source/src/assets/js/app.js"
+      - "_source/build.mjs"
+      - "_source/scripts/sync-github.mjs"
+      - ".github/workflows/sync-github.yml"
+  workflow_dispatch: # botão "Run workflow" na aba Actions do GitHub
+  repository_dispatch:
+    types: [sync-github] # permite disparar de fora (cron externo, webhook, app…)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-github
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Sincronizar dados do GitHub
+        run: node _source/scripts/sync-github.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Regerar o site
+        run: node _source/build.mjs --out .
+
+      - name: Publicar alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nada mudou — nada para publicar."
+          else
+            git commit -m "chore(sync): atualiza dados do GitHub automaticamente"
+            git push
+          fi

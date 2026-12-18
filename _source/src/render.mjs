@@ -1,4 +1,6 @@
 // Renderizadores HTML (pt-BR e en) — usados por build.mjs.
+// Recebem o snapshot `snap` (src/data/github.json, gerado por scripts/sync-github.mjs)
+// para que números, projetos e repositórios fiquem sempre atualizados sozinhos.
 import { profile, projects, copy } from './content.mjs';
 import { ic } from './icons.mjs';
 import { logoMark, isoBanner, skyline } from './art.mjs';
@@ -10,7 +12,101 @@ export const paths = {
   project: (lang, slug) => (lang === 'pt' ? `/projetos/${slug}/` : `/en/projects/${slug}/`),
 };
 
-const fmt = (n, locale) => new Intl.NumberFormat(locale).format(n);
+export const fmt = (n, locale) => new Intl.NumberFormat(locale).format(n);
+
+export function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// ---------------------------------------------------------------------------
+// Datas (sempre em pt-BR/en, fuso de São Paulo quando há hora)
+// ---------------------------------------------------------------------------
+const MONTHS = {
+  pt: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+/** "2025-12-14" → "14 dez 2025" */
+export function fmtDay(iso, lang) {
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
+  return `${d} ${MONTHS[lang][m - 1]} ${y}`;
+}
+
+/** "2026-12-17T17:03:43Z" → "dez 2026" */
+export function fmtMonthYear(iso, lang) {
+  const d = new Date(iso);
+  return `${MONTHS[lang][d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/** ISO → "18 dez 2026, 03:23" no fuso de São Paulo */
+export function fmtDateTime(iso, lang) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'America/Sao_Paulo',
+    day: '2-digit',
+    month: 'numeric',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date(iso));
+  const get = (t) => parts.find((p) => p.type === t)?.value || '';
+  const day = Number(get('day'));
+  const month = Number(get('month'));
+  return `${day} ${MONTHS[lang][month - 1]} ${get('year')}, ${get('hour')}:${get('minute')}`;
+}
+
+// ---------------------------------------------------------------------------
+// Placeholders dinâmicos nos textos ({stars}, {repos}, {followers}, {contrib})
+// ---------------------------------------------------------------------------
+function interpolate(str, snap, locale) {
+  return String(str)
+    .replace(/\{stars\}/g, fmt(snap.totals.stars, locale))
+    .replace(/\{repos\}/g, fmt(snap.profile.publicRepos, locale))
+    .replace(/\{followers\}/g, fmt(snap.profile.followers, locale))
+    .replace(/\{contrib\}/g, fmt(snap.totals.contributions, locale));
+}
+
+// Dados ao vivo dos projetos em destaque (com fallback para o conteúdo curado).
+// O botão "Abrir site" usa o campo demo curado; se não houver, usa o homepage
+// do GitHub automaticamente — desde que a URL não pertença a outro projeto
+// (ex.: um homepage copiado por engano de outro repositório é ignorado).
+function normalizeUrl(u) {
+  return String(u || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+}
+
+function resolveLive(snap) {
+  const featured = snap.featured || {};
+  const out = {};
+  const used = new Map();
+  for (const p of projects) {
+    const live = featured[p.slug] || {};
+    out[p.slug] = {
+      stars: live.stars ?? p.stars,
+      license: live.license || p.license,
+      language: live.language || p.lang,
+      pushedAt: live.pushedAt || null,
+      demo: p.demo || null,
+      candidate: live.homepage || null,
+    };
+    if (p.demo) used.set(normalizeUrl(p.demo), p.slug);
+  }
+  for (const p of projects) {
+    const o = out[p.slug];
+    if (!o.demo && o.candidate) {
+      const norm = normalizeUrl(o.candidate);
+      if (!used.has(norm)) {
+        o.demo = o.candidate;
+        used.set(norm, p.slug);
+      }
+    }
+    delete o.candidate;
+  }
+  return out;
+}
 
 function inkArrow() {
   return `<svg class="ink-arrow" viewBox="0 0 36 36" aria-hidden="true"><path d="M32 4C20 5 10 12 7 29"/><path d="M2 22l5 7 7-5"/></svg>`;
@@ -70,9 +166,10 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
 // ---------------------------------------------------------------------------
 // Header
 // ---------------------------------------------------------------------------
-function header(lang, alt) {
+function header(lang, alt, snap) {
   const c = copy[lang];
   const home = paths.home(lang);
+  const stars = snap.totals.stars;
   return `<a class="skip-link" href="#content">${c.skip}</a>
 <header class="site-header">
   <div class="frame header-frame">
@@ -95,8 +192,8 @@ function header(lang, alt) {
       <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="${c.themeAria}" title="${c.themeAria}">
         <span class="tt-track">${ic('sun', 'tt-sun')}${ic('moon', 'tt-moon')}<span class="tt-knob"></span></span>
       </button>
-      <a class="gh-pill" href="${profile.github}" target="_blank" rel="noopener" aria-label="${c.ghPillAria}: ${profile.stats.stars}" title="${c.ghPillAria}">
-        ${ic('github')}<span>${profile.stats.stars}</span>
+      <a class="gh-pill" href="${profile.github}" target="_blank" rel="noopener" aria-label="${c.ghPillAria}: ${stars}" title="${c.ghPillAria}">
+        ${ic('github')}<span>${stars}</span>
       </a>
     </div>
   </div>
@@ -154,9 +251,13 @@ function hero(lang) {
 // ---------------------------------------------------------------------------
 // Contribuições
 // ---------------------------------------------------------------------------
-function contrib(lang, meta) {
+function contrib(lang, snap) {
   const c = copy[lang];
-  const total = fmt(meta.total, c.locale);
+  const total = fmt(snap.contributions.total, c.locale);
+  const first = fmtDay(snap.contributions.first, lang);
+  const last = fmtDay(snap.contributions.last, lang);
+  const synced = fmtDateTime(snap.generatedAt, lang);
+  const foot = c.contribFoot(total, first, last).replace('GitHub.', `<a href="${profile.github}" target="_blank" rel="noopener">GitHub</a>.`);
   return `<section class="contrib section" id="contributions">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="contrib-head">
@@ -166,11 +267,14 @@ function contrib(lang, meta) {
   <div class="hm-scroll">
     <div class="hm-inner">
       <div class="hm-months" id="hmMonths" aria-hidden="true"></div>
-      <div class="hm-grid" id="hmGrid" role="img" aria-label="${c.contribFoot(total, meta.first, meta.last)}"></div>
+      <div class="hm-grid" id="hmGrid" role="img" aria-label="${c.contribFoot(total, first, last)}"></div>
     </div>
   </div>
   <div class="hm-foot">
-    <span>${c.contribFoot(total, meta.first, meta.last).replace('GitHub.', `<a href="${profile.github}" target="_blank" rel="noopener">GitHub</a>.`).replace('GitHub.', `<a href="${profile.github}" target="_blank" rel="noopener">GitHub</a>.`)}</span>
+    <div class="hm-foot-text">
+      <span>${foot}</span>
+      <span class="hm-sync">${ic('sync', 'sync-icon')}<span>${c.contribSynced(synced)}</span></span>
+    </div>
     <span class="hm-legend" aria-hidden="true"><span>${c.contribLegend[0]}</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${c.contribLegend[1]}</span></span>
   </div>
 </section>`;
@@ -179,14 +283,14 @@ function contrib(lang, meta) {
 // ---------------------------------------------------------------------------
 // Sobre
 // ---------------------------------------------------------------------------
-function about(lang) {
+function about(lang, snap) {
   const c = copy[lang];
   const home = paths.home(lang);
   return `<section class="section" id="about">
   <i class="plus tl"></i><i class="plus tr"></i>
   <h2 class="greeting" data-greeting>${c.greeting[1]}</h2>
   <ul class="about-list">
-    ${c.about.map((b) => `<li>${b}</li>`).join('')}
+    ${c.about.map((b) => `<li>${interpolate(b, snap, c.locale)}</li>`).join('')}
   </ul>
   <div class="about-more">
     <a class="btn" href="${home}#projects">${ic('layers')} ${c.aboutMore}</a>
@@ -196,19 +300,20 @@ function about(lang) {
 }
 
 // ---------------------------------------------------------------------------
-// Estatísticas
+// Estatísticas (números ao vivo do snapshot)
 // ---------------------------------------------------------------------------
-function stats(lang) {
+function stats(lang, snap) {
   const c = copy[lang];
+  const values = [snap.totals.contributions, snap.totals.stars, snap.profile.publicRepos, snap.profile.followers];
   return `<section class="section stats" id="stats" aria-label="${c.statsLabel}">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="stats-label"><span>${c.statsLabel}</span></div>
   <div class="stats-grid">
-    ${c.stats
+    ${values
       .map(
-        (s) => `<div class="stat">
-      <div class="stat-value" data-count="${s.value}">${fmt(s.value, c.locale)}</div>
-      <div class="stat-label">${s.label}</div>
+        (v, i) => `<div class="stat">
+      <div class="stat-value" data-count="${v}">${fmt(v, c.locale)}</div>
+      <div class="stat-label">${c.stats[i]}</div>
     </div>`
       )
       .join('')}
@@ -219,7 +324,7 @@ function stats(lang) {
 // ---------------------------------------------------------------------------
 // Projetos
 // ---------------------------------------------------------------------------
-function projectItem(lang, p, open) {
+function projectItem(lang, p, live, open) {
   const c = copy[lang];
   const t = p[lang];
   const href = paths.project(lang, p.slug);
@@ -227,30 +332,37 @@ function projectItem(lang, p, open) {
     .slice(0, 4)
     .map(([lead, text]) => `<li><strong>${lead}.</strong> ${text}</li>`)
     .join('');
+  const liveMeta = `<div class="proj-live">
+      <span class="proj-live-star">${ic('star')} ${live.stars}</span>
+      <span class="sep-dot">·</span><span>${live.license}</span>
+      ${live.pushedAt ? `<span class="sep-dot">·</span><span>${c.projectUpdated(fmtMonthYear(live.pushedAt, lang))}</span>` : ''}
+    </div>`;
   return `<details class="proj-item reveal" id="proj-${p.slug}"${open ? ' open' : ''}>
   <summary class="proj-summary">
     <span class="icon-box proj-icon">${ic(p.icon)}</span>
     <span class="proj-head">
-      <span class="proj-title-row"><span class="proj-title">${t.title}</span><span class="proj-lang">${p.lang}</span></span>
+      <span class="proj-title-row"><span class="proj-title">${t.title}</span><span class="proj-lang">${live.language}</span></span>
       <span class="proj-sub">${p.year} · ${t.sub}</span>
     </span>
     ${ic('chevronDown', 'proj-chevron')}
   </summary>
   <div class="proj-body">
+    ${liveMeta}
     <p class="proj-desc">${t.summary}</p>
     <ul class="proj-feats">${feats}</ul>
     <div class="tags">${t.stack.map((s) => `<span class="tag">${s}</span>`).join('')}</div>
     <div class="proj-actions">
       <a class="btn btn--primary" href="${href}">${c.projectPage} ${ic('arrowRight')}</a>
       <a class="btn" href="${p.repo}" target="_blank" rel="noopener">${ic('github')} ${c.projectGithub}</a>
-      ${p.demo ? `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${ic('globe')} ${c.projectSite}</a>` : ''}
+      ${live.demo ? `<a class="btn" href="${live.demo}" target="_blank" rel="noopener">${ic('globe')} ${c.projectSite}</a>` : ''}
     </div>
   </div>
 </details>`;
 }
 
-function projectsSection(lang) {
+function projectsSection(lang, snap) {
   const c = copy[lang];
+  const lives = resolveLive(snap);
   return `<section class="section" id="projects">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="section-head">
@@ -258,16 +370,69 @@ function projectsSection(lang) {
     <a class="meta-link" href="${profile.github}" target="_blank" rel="noopener">${c.projectsLink} ${ic('arrowUpRight')}</a>
   </div>
   <div class="proj-list">
-    ${projects.map((p, i) => projectItem(lang, p, i === 0)).join('\n')}
+    ${projects.map((p, i) => projectItem(lang, p, lives[p.slug], i === 0)).join('\n')}
   </div>
 </section>`;
 }
 
 // ---------------------------------------------------------------------------
-// Stack
+// Outros repositórios (lista 100% automática, direto do GitHub)
 // ---------------------------------------------------------------------------
-function stackSection(lang) {
+function moreReposSection(lang, snap) {
   const c = copy[lang];
+  const repos = snap.otherRepos || [];
+  if (!repos.length) return '';
+  return `<section class="section" id="repos">
+  <i class="plus tl"></i><i class="plus tr"></i>
+  <div class="section-head">
+    <h2 class="section-title">${c.moreReposTitle} <sup class="count">(${repos.length})</sup></h2>
+    <a class="meta-link" href="${profile.github}?tab=repositories" target="_blank" rel="noopener">${c.moreReposLink} ${ic('arrowUpRight')}</a>
+  </div>
+  <div class="repos-list">
+    ${repos
+      .map(
+        (r) => `<a class="repo-row reveal" href="${escapeHtml(r.url)}" target="_blank" rel="noopener">
+      <span class="icon-box repo-icon">${ic('code')}</span>
+      <span class="repo-main">
+        <span class="repo-name-row">
+          <span class="repo-name">${escapeHtml(r.name)}</span>
+          ${r.language ? `<span class="proj-lang">${escapeHtml(r.language)}</span>` : ''}
+          ${r.stars ? `<span class="repo-stars">${ic('star')} ${r.stars}</span>` : ''}
+        </span>
+        ${r.description ? `<span class="repo-desc">${escapeHtml(r.description)}</span>` : ''}
+        ${r.pushedAt ? `<span class="repo-meta">${c.repoUpdated(fmtMonthYear(r.pushedAt, lang))}</span>` : ''}
+      </span>
+      ${ic('arrowUpRight', 'plr-arrow')}
+    </a>`
+      )
+      .join('\n    ')}
+  </div>
+</section>`;
+}
+
+// ---------------------------------------------------------------------------
+// Stack (com bloco automático de linguagens do GitHub)
+// ---------------------------------------------------------------------------
+function stackSection(lang, snap) {
+  const c = copy[lang];
+  const langs = snap.languages || [];
+  const liveRow = langs.length
+    ? `<div class="stack-row stack-row--live reveal">
+      <div class="stack-key"><span class="stack-num">${ic('pulse')}</span><span class="stack-name">${c.stackLive}</span></div>
+      <div class="lang-stats">
+        ${langs
+          .map(
+            (l) => `<span class="lang-stat" title="${escapeHtml(l.name)}: ${l.pct}%">
+          <span class="lang-name">${escapeHtml(l.name)}</span>
+          <span class="lang-bar" aria-hidden="true"><i style="width:${Math.max(4, Math.round(l.pct))}%"></i></span>
+          <span class="lang-pct">${String(l.pct).replace('.', lang === 'pt' ? ',' : '.')}%</span>
+        </span>`
+          )
+          .join('')}
+        <span class="lang-note">${c.stackLiveNote}</span>
+      </div>
+    </div>`
+    : '';
   return `<section class="section" id="stack">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="section-head">
@@ -282,6 +447,7 @@ function stackSection(lang) {
     </div>`
       )
       .join('\n')}
+    ${liveRow}
   </div>
 </section>`;
 }
@@ -289,7 +455,7 @@ function stackSection(lang) {
 // ---------------------------------------------------------------------------
 // Jornada / Educação
 // ---------------------------------------------------------------------------
-function timelineItem(j) {
+function timelineItem(j, snap, c) {
   return `<div class="journey-item reveal">
   <div class="journey-rail">
     <span class="icon-box">${ic(j.icon)}</span>
@@ -298,31 +464,31 @@ function timelineItem(j) {
   <div class="journey-main">
     <h3>${j.title}</h3>
     <p class="journey-role">${j.role}</p>
-    <p class="journey-desc">${j.desc}</p>
+    <p class="journey-desc">${interpolate(j.desc, snap, c.locale)}</p>
     <div class="tags">${j.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
   </div>
 </div>`;
 }
 
-function journeySection(lang) {
+function journeySection(lang, snap) {
   const c = copy[lang];
   return `<section class="section" id="journey">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="section-head">
     <h2 class="section-title">${c.journeyTitle} <sup class="count">(${c.journey.length})</sup></h2>
   </div>
-  <div class="journey-list">${c.journey.map(timelineItem).join('\n')}</div>
+  <div class="journey-list">${c.journey.map((j) => timelineItem(j, snap, c)).join('\n')}</div>
 </section>`;
 }
 
-function educationSection(lang) {
+function educationSection(lang, snap) {
   const c = copy[lang];
   return `<section class="section" id="education">
   <i class="plus tl"></i><i class="plus tr"></i>
   <div class="section-head">
     <h2 class="section-title">${c.educationTitle}</h2>
   </div>
-  <div class="journey-list">${timelineItem(c.education)}</div>
+  <div class="journey-list">${timelineItem(c.education, snap, c)}</div>
 </section>`;
 }
 
@@ -397,7 +563,7 @@ function palette(lang, alt, extraCmds = []) {
     { group: g.links, icon: 'x', label: c.palette.cmds.x, href: profile.x, external: true },
     { group: g.links, icon: 'code', label: c.palette.cmds.source, href: profile.repo, external: true },
   ];
-  const iconNames = Array.from(new Set(cmds.map((c) => c.icon)));
+  const iconNames = Array.from(new Set(cmds.map((cmd) => cmd.icon)));
   const iconMap = {};
   iconNames.forEach((n) => { iconMap[n] = ic(n); });
   const data = JSON.stringify({
@@ -436,7 +602,7 @@ function palette(lang, alt, extraCmds = []) {
 // ---------------------------------------------------------------------------
 // Páginas
 // ---------------------------------------------------------------------------
-export function homePage(lang, contribMeta) {
+export function homePage(lang, snap) {
   const c = copy[lang];
   const alt = { pt: paths.home('pt'), en: paths.home('en') };
   const jsonLd = {
@@ -466,17 +632,18 @@ export function homePage(lang, contribMeta) {
   };
   return `${head({ lang, title: c.title, description: c.description, path: alt[lang], altPt: alt.pt, altEn: alt.en, jsonLd })}
 <body>
-${header(lang, alt)}
+${header(lang, alt, snap)}
 <main id="content">
   <div class="frame">
     ${hero(lang)}
-    ${contrib(lang, contribMeta)}
-    ${about(lang)}
-    ${stats(lang)}
-    ${projectsSection(lang)}
-    ${stackSection(lang)}
-    ${journeySection(lang)}
-    ${educationSection(lang)}
+    ${contrib(lang, snap)}
+    ${about(lang, snap)}
+    ${stats(lang, snap)}
+    ${projectsSection(lang, snap)}
+    ${moreReposSection(lang, snap)}
+    ${stackSection(lang, snap)}
+    ${journeySection(lang, snap)}
+    ${educationSection(lang, snap)}
     ${contact(lang)}
   </div>
 </main>
@@ -487,9 +654,10 @@ ${palette(lang, alt)}
 `;
 }
 
-export function projectPage(lang, p, idx) {
+export function projectPage(lang, p, idx, snap) {
   const c = copy[lang];
   const t = p[lang];
+  const live = resolveLive(snap)[p.slug];
   const total = projects.length;
   const prev = projects[(idx - 1 + total) % total];
   const next = projects[(idx + 1) % total];
@@ -503,15 +671,16 @@ export function projectPage(lang, p, idx) {
     name: t.title,
     description: t.summary,
     codeRepository: p.repo,
-    programmingLanguage: p.lang,
-    license: p.license,
+    programmingLanguage: live.language,
+    license: live.license,
     author: { '@type': 'Person', name: profile.name, url: profile.github },
     keywords: t.stack.join(', '),
   };
   const extraCmds = [{ group: c.palette.groups.navigate, icon: 'layers', label: c.project.allProjects, href: home + '#projects' }];
+  const updatedTag = live.pushedAt ? c.projectUpdated(fmtMonthYear(live.pushedAt, lang)) : c.project.coverDims;
   return `${head({ lang, title, description, path: alt[lang], altPt: alt.pt, altEn: alt.en, jsonLd })}
 <body>
-${header(lang, alt)}
+${header(lang, alt, snap)}
 <main id="content">
   <div class="frame">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -526,12 +695,12 @@ ${header(lang, alt)}
       <div class="tags proj-hero-tags">${t.stack.map((s) => `<span class="tag">${s}</span>`).join('')}</div>
       <div class="proj-hero-actions">
         <a class="btn btn--primary" href="${p.repo}" target="_blank" rel="noopener">${ic('github')} ${c.project.viewGithub} ${ic('arrowUpRight')}</a>
-        ${p.demo ? `<a class="btn" href="${p.demo}" target="_blank" rel="noopener">${ic('globe')} ${c.project.openSite} ${ic('arrowUpRight')}</a>` : ''}
+        ${live.demo ? `<a class="btn" href="${live.demo}" target="_blank" rel="noopener">${ic('globe')} ${c.project.openSite} ${ic('arrowUpRight')}</a>` : ''}
       </div>
       <dl class="proj-meta">
-        <div><dt>${c.project.metaLang}</dt><dd>${p.lang}</dd></div>
-        <div><dt>${c.project.metaLicense}</dt><dd>${p.license}</dd></div>
-        <div><dt>${c.project.metaStars}</dt><dd>${p.stars}</dd></div>
+        <div><dt>${c.project.metaLang}</dt><dd>${live.language}</dd></div>
+        <div><dt>${c.project.metaLicense}</dt><dd>${live.license}</dd></div>
+        <div><dt>${c.project.metaStars}</dt><dd>${live.stars}</dd></div>
         <div><dt>${c.project.metaYear}</dt><dd>${p.year}</dd></div>
       </dl>
     </header>
@@ -539,8 +708,8 @@ ${header(lang, alt)}
       <span class="cv-tag cv-tl">${c.project.coverIndex(String(idx + 1).padStart(2, '0'), String(total).padStart(2, '0'))}</span>
       <span class="cv-tag cv-tr">${c.project.coverTag}</span>
       <span class="proj-cover-icon">${ic(p.icon)}</span>
-      <span class="cv-tag cv-bl">${p.lang} · ${p.license}</span>
-      <span class="cv-tag cv-br">${c.project.coverDims}</span>
+      <span class="cv-tag cv-bl">${live.language} · ${live.license}</span>
+      <span class="cv-tag cv-br">${updatedTag}</span>
     </div>
     <div class="proj-content">
       <section class="proj-block reveal">
@@ -585,12 +754,12 @@ ${palette(lang, alt, extraCmds)}
 `;
 }
 
-export function notFoundPage(lang) {
+export function notFoundPage(lang, snap) {
   const c = copy[lang];
   const alt = { pt: '/404.html', en: '/en/404.html' };
   return `${head({ lang, title: `404 — ${profile.name}`, description: c.notFound.text, path: alt[lang], altPt: alt.pt, altEn: alt.en })}
 <body>
-${header(lang, alt)}
+${header(lang, alt, snap)}
 <main id="content">
   <div class="frame">
     <section class="nf">
@@ -607,5 +776,3 @@ ${palette(lang, alt)}
 </html>
 `;
 }
-
-export { fmt };
