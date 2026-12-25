@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T14:04:28.464Z",
+  "generatedAt": "2026-12-25T14:01:40.145Z",
   "login": "miguellzzz72-source",
   "source": "graphql",
   "profile": {
@@ -15,12 +15,12 @@
   "totals": {
     "stars": 10,
     "forks": 0,
-    "contributions": 10237
+    "contributions": 10245
   },
   "contributions": {
-    "total": 10237,
+    "total": 10245,
     "first": "2025-12-21",
-    "last": "2026-12-24",
+    "last": "2026-12-25",
     "days": [
       ["2025-12-21",0,0],
       ["2025-12-22",6,1],
@@ -390,23 +390,11 @@
       ["2026-12-21",0,0],
       ["2026-12-22",46,3],
       ["2026-12-23",26,2],
-      ["2026-12-24",0,0]
+      ["2026-12-24",8,1],
+      ["2026-12-25",0,0]
     ]
   },
   "featured": {
-    "crawlos": {
-      "repo": "CrawlOS",
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT",
-      "homepage": "",
-      "description": "",
-      "topics": [],
-      "pushedAt": "2026-12-23T23:11:16Z",
-      "updatedAt": "2026-12-18T12:21:09Z",
-      "archived": false
-    },
     "tract": {
       "repo": "Tract",
       "stars": 3,
@@ -423,8 +411,21 @@
         "reconciliation",
         "self-hosted"
       ],
-      "pushedAt": "2026-12-22T18:54:16Z",
+      "pushedAt": "2026-12-24T18:04:18Z",
       "updatedAt": "2026-12-15T21:15:50Z",
+      "archived": false
+    },
+    "crawlos": {
+      "repo": "CrawlOS",
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "homepage": "https://crawlos.pages.dev/",
+      "description": "Durable execution for AI agents and Python workflows. No orchestrator, no message broker, no extra infrastructure.",
+      "topics": [],
+      "pushedAt": "2026-12-23T23:11:16Z",
+      "updatedAt": "2026-12-24T17:53:36Z",
       "archived": false
     },
     "aegon": {
@@ -507,7 +508,7 @@
   "languages": [
     {
       "name": "Go",
-      "pct": 35.7
+      "pct": 35.8
     },
     {
       "name": "Rust",
@@ -515,7 +516,7 @@
     },
     {
       "name": "Python",
-      "pct": 19.9
+      "pct": 19.8
     },
     {
       "name": "TypeScript",
