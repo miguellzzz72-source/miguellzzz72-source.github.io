@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:26:13.683Z",
+  "generatedAt": "2026-12-27T13:37:27.892Z",
   "login": "miguellzzz72-source",
   "source": "graphql",
   "profile": {
@@ -15,20 +15,13 @@
   "totals": {
     "stars": 10,
     "forks": 0,
-    "contributions": 7278
+    "contributions": 7304
   },
   "contributions": {
-    "total": 7278,
-    "first": "2025-12-21",
-    "last": "2026-12-26",
+    "total": 7304,
+    "first": "2025-12-28",
+    "last": "2026-12-27",
     "days": [
-      ["2025-12-21",0,0],
-      ["2025-12-22",0,0],
-      ["2025-12-23",0,0],
-      ["2025-12-24",0,0],
-      ["2025-12-25",0,0],
-      ["2025-12-26",0,0],
-      ["2025-12-27",0,0],
       ["2025-12-28",0,0],
       ["2025-12-29",6,1],
       ["2025-12-30",36,3],
@@ -392,30 +385,18 @@
       ["2026-12-23",26,3],
       ["2026-12-24",8,1],
       ["2026-12-25",17,2],
-      ["2026-12-26",1,1]
+      ["2026-12-26",13,2],
+      ["2026-12-27",14,2]
     ]
   },
   "featured": {
-    "crawlos": {
-      "repo": "CrawlOS",
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT",
-      "homepage": "https://crawlos.pages.dev/",
-      "description": "Durable execution for AI agents and Python workflows. No orchestrator, no message broker, no extra infrastructure.",
-      "topics": [],
-      "pushedAt": "2026-12-26T01:56:33Z",
-      "updatedAt": "2026-12-24T17:53:36Z",
-      "archived": false
-    },
     "tract": {
       "repo": "Tract",
       "stars": 3,
       "forks": 0,
       "language": "Go",
       "license": null,
-      "homepage": "https://ed09a0df.tractledger.pages.dev",
+      "homepage": "https://tractledger.pages.dev",
       "description": "Payment reconciliation and double-entry ledger for marketplaces and PSPs. Go + PostgreSQL.",
       "topics": [
         "api-first",
@@ -425,8 +406,21 @@
         "reconciliation",
         "self-hosted"
       ],
-      "pushedAt": "2026-12-25T22:10:50Z",
-      "updatedAt": "2026-12-15T21:15:50Z",
+      "pushedAt": "2026-12-27T05:01:00Z",
+      "updatedAt": "2026-12-26T19:02:46Z",
+      "archived": false
+    },
+    "crawlos": {
+      "repo": "CrawlOS",
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "homepage": "https://crawlos.pages.dev/",
+      "description": "Durable execution for AI agents and Python workflows. No orchestrator, no message broker, no extra infrastructure.",
+      "topics": [],
+      "pushedAt": "2026-12-26T15:16:40Z",
+      "updatedAt": "2026-12-24T17:53:36Z",
       "archived": false
     },
     "aegon": {
@@ -435,7 +429,7 @@
       "forks": 0,
       "language": "Python",
       "license": "MIT",
-      "homepage": "https://tractledger.pages.dev",
+      "homepage": "",
       "description": "Open-source evaluation infrastructure for Physical AI. Benchmark robotic policies across tasks and embodiments, record executions, and inspect robot behavior—from simulation to the real world.",
       "topics": [
         "benchmark",
@@ -446,7 +440,7 @@
         "vla"
       ],
       "pushedAt": "2026-12-18T23:06:01Z",
-      "updatedAt": "2026-12-15T21:44:11Z",
+      "updatedAt": "2026-12-27T00:40:32Z",
       "archived": false
     },
     "wayline": {
@@ -509,19 +503,19 @@
   "languages": [
     {
       "name": "Rust",
-      "pct": 45.3
+      "pct": 45
     },
     {
       "name": "Python",
-      "pct": 26.8
+      "pct": 26.7
     },
     {
       "name": "Go",
-      "pct": 13.5
+      "pct": 13.9
     },
     {
       "name": "TypeScript",
-      "pct": 6.6
+      "pct": 6.5
     },
     {
       "name": "Svelte",
