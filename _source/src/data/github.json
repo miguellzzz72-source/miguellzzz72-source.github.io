@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:37:27.892Z",
+  "generatedAt": "2026-12-28T16:56:44.592Z",
   "login": "miguellzzz72-source",
   "source": "graphql",
   "profile": {
@@ -7,20 +7,20 @@
     "name": "João ",
     "bio": "Applied AI & LLM systems · Java ·  go · TypeScript · Python ",
     "avatarUrl": "https://avatars.githubusercontent.com/u/322473742?v=4",
-    "followers": 6,
+    "followers": 8,
     "following": 14,
-    "publicRepos": 9,
+    "publicRepos": 10,
     "createdAt": "2026-08-29T11:35:40Z"
   },
   "totals": {
     "stars": 10,
     "forks": 0,
-    "contributions": 7304
+    "contributions": 7342
   },
   "contributions": {
-    "total": 7304,
+    "total": 7342,
     "first": "2025-12-28",
-    "last": "2026-12-27",
+    "last": "2026-12-28",
     "days": [
       ["2025-12-28",0,0],
       ["2025-12-29",6,1],
@@ -386,7 +386,8 @@
       ["2026-12-24",8,1],
       ["2026-12-25",17,2],
       ["2026-12-26",13,2],
-      ["2026-12-27",14,2]
+      ["2026-12-27",52,3],
+      ["2026-12-28",0,0]
     ]
   },
   "featured": {
@@ -406,7 +407,7 @@
         "reconciliation",
         "self-hosted"
       ],
-      "pushedAt": "2026-12-27T05:01:00Z",
+      "pushedAt": "2026-12-28T02:48:26Z",
       "updatedAt": "2026-12-26T19:02:46Z",
       "archived": false
     },
@@ -487,6 +488,17 @@
         "letterboxd-api",
         "letterboxd-recommendations"
       ]
+    },
+    {
+      "name": "macos-vnc",
+      "description": "Free macOS desktop via GitHub Actions + noVNC",
+      "language": "Shell",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/miguellzzz72-source/macos-vnc",
+      "homepage": "",
+      "pushedAt": "2026-12-27T19:33:03Z",
+      "topics": []
     },
     {
       "name": "crawlos-demo-apps",
