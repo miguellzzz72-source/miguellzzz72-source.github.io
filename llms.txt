@@ -21,11 +21,11 @@
 - [macos-vnc](https://github.com/miguellzzz72-source/macos-vnc): Free macOS desktop via GitHub Actions + noVNC (Shell)
 - [crawlos-demo-apps](https://github.com/miguellzzz72-source/crawlos-demo-apps): Starter templates for CRAWLOS applications (Python)
 
-## GitHub (atualizado automaticamente em 2026-12-28T16:56:44.592Z)
+## GitHub (atualizado automaticamente em 2026-12-29T15:13:27.125Z)
 
 - Estrelas: 10 · Repositórios públicos: 10 · Seguidores: 8
-- Contribuições (últimos 12 meses, 2025-12-28 a 2026-12-28): 7342
-- Linguagens por bytes de código: Rust 45%, Python 26.7%, Go 13.9%, TypeScript 6.5%, Svelte 2.6%, HTML 1.8%
+- Contribuições (últimos 12 meses, 2025-12-28 a 2026-12-29): 7412
+- Linguagens por bytes de código: Rust 44.1%, Python 26.2%, Go 15.1%, TypeScript 6.4%, Svelte 2.5%, HTML 1.8%
 
 ## Links
 
