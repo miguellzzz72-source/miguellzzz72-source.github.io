@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T15:13:27.125Z",
+  "generatedAt": "2026-12-30T14:36:34.613Z",
   "login": "miguellzzz72-source",
   "source": "graphql",
   "profile": {
@@ -9,18 +9,18 @@
     "avatarUrl": "https://avatars.githubusercontent.com/u/322473742?v=4",
     "followers": 8,
     "following": 14,
-    "publicRepos": 10,
+    "publicRepos": 11,
     "createdAt": "2026-08-29T11:35:40Z"
   },
   "totals": {
-    "stars": 10,
+    "stars": 11,
     "forks": 0,
-    "contributions": 7412
+    "contributions": 7463
   },
   "contributions": {
-    "total": 7412,
+    "total": 7463,
     "first": "2025-12-28",
-    "last": "2026-12-29",
+    "last": "2026-12-30",
     "days": [
       ["2025-12-28",0,0],
       ["2025-12-29",6,1],
@@ -387,11 +387,38 @@
       ["2026-12-25",17,2],
       ["2026-12-26",13,2],
       ["2026-12-27",52,3],
-      ["2026-12-28",14,2],
-      ["2026-12-29",56,4]
+      ["2026-12-28",15,2],
+      ["2026-12-29",90,4],
+      ["2026-12-30",16,2]
     ]
   },
   "featured": {
+    "vantor": {
+      "repo": "vantor",
+      "stars": 2,
+      "forks": 0,
+      "language": "Rust",
+      "license": "MIT",
+      "homepage": "",
+      "description": "Observability and evaluation for AI applications",
+      "topics": [],
+      "pushedAt": "2026-12-30T14:31:14Z",
+      "updatedAt": "2026-12-30T03:24:14Z",
+      "archived": false
+    },
+    "crawlos": {
+      "repo": "CrawlOS",
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "license": "MIT",
+      "homepage": "https://crawlos.pages.dev/",
+      "description": "Durable execution for AI agents and Python workflows. No orchestrator, no message broker, no extra infrastructure.",
+      "topics": [],
+      "pushedAt": "2026-12-30T14:30:25Z",
+      "updatedAt": "2026-12-24T17:53:36Z",
+      "archived": false
+    },
     "tract": {
       "repo": "Tract",
       "stars": 3,
@@ -408,21 +435,8 @@
         "reconciliation",
         "self-hosted"
       ],
-      "pushedAt": "2026-12-29T15:05:53Z",
+      "pushedAt": "2026-12-30T03:11:58Z",
       "updatedAt": "2026-12-26T19:02:46Z",
-      "archived": false
-    },
-    "crawlos": {
-      "repo": "CrawlOS",
-      "stars": 0,
-      "forks": 0,
-      "language": "Python",
-      "license": "MIT",
-      "homepage": "https://crawlos.pages.dev/",
-      "description": "Durable execution for AI agents and Python workflows. No orchestrator, no message broker, no extra infrastructure.",
-      "topics": [],
-      "pushedAt": "2026-12-26T15:16:40Z",
-      "updatedAt": "2026-12-24T17:53:36Z",
       "archived": false
     },
     "aegon": {
@@ -457,19 +471,6 @@
       "pushedAt": "2026-12-13T18:55:02Z",
       "updatedAt": "2026-12-12T14:52:04Z",
       "archived": false
-    },
-    "vantor": {
-      "repo": "vantor",
-      "stars": 1,
-      "forks": 0,
-      "language": "Rust",
-      "license": "MIT",
-      "homepage": "",
-      "description": "Observability and evaluation for AI applications",
-      "topics": [],
-      "pushedAt": "2026-12-13T16:35:25Z",
-      "updatedAt": "2026-12-12T14:52:11Z",
-      "archived": false
     }
   },
   "otherRepos": [
@@ -488,6 +489,27 @@
         "letterboxd-alternative",
         "letterboxd-api",
         "letterboxd-recommendations"
+      ]
+    },
+    {
+      "name": "Vereda",
+      "description": "Claude Skydive alternative",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/miguellzzz72-source/Vereda",
+      "homepage": "",
+      "pushedAt": "2026-12-30T14:04:05Z",
+      "topics": [
+        "claude",
+        "claude-ai",
+        "claude-code",
+        "skydive",
+        "skydive-ai",
+        "skydive-ai-free-desktop",
+        "skydive-alternative",
+        "skydive-alternatives",
+        "skydive-windows"
       ]
     },
     {
@@ -516,15 +538,15 @@
   "languages": [
     {
       "name": "Rust",
-      "pct": 44.1
+      "pct": 45.9
     },
     {
       "name": "Python",
-      "pct": 26.2
+      "pct": 24.7
     },
     {
       "name": "Go",
-      "pct": 15.1
+      "pct": 14.6
     },
     {
       "name": "TypeScript",
@@ -532,11 +554,11 @@
     },
     {
       "name": "Svelte",
-      "pct": 2.5
+      "pct": 2.4
     },
     {
-      "name": "HTML",
-      "pct": 1.8
+      "name": "JavaScript",
+      "pct": 1.7
     }
   ]
 }
