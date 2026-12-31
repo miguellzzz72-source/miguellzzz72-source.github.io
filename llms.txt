@@ -18,15 +18,15 @@
 ## Outros repositórios / More repositories (sincronizados automaticamente)
 
 - [Savepoint](https://github.com/miguellzzz72-source/Savepoint): Letterboxd of games (Python)
-- [Vereda](https://github.com/miguellzzz72-source/Vereda): Claude Skydive alternative (Rust)
+- [Vereda](https://github.com/miguellzzz72-source/Vereda): Skydive alternative (Rust)
 - [macos-vnc](https://github.com/miguellzzz72-source/macos-vnc): Free macOS desktop via GitHub Actions + noVNC (Shell)
 - [crawlos-demo-apps](https://github.com/miguellzzz72-source/crawlos-demo-apps): Starter templates for CRAWLOS applications (Python)
 
-## GitHub (atualizado automaticamente em 2026-12-30T14:36:34.613Z)
+## GitHub (atualizado automaticamente em 2026-12-31T14:43:32.598Z)
 
-- Estrelas: 11 · Repositórios públicos: 11 · Seguidores: 8
-- Contribuições (últimos 12 meses, 2025-12-28 a 2026-12-30): 7463
-- Linguagens por bytes de código: Rust 45.9%, Python 24.7%, Go 14.6%, TypeScript 6.4%, Svelte 2.4%, JavaScript 1.7%
+- Estrelas: 13 · Repositórios públicos: 11 · Seguidores: 8
+- Contribuições (últimos 12 meses, 2025-12-28 a 2026-12-31): 7856
+- Linguagens por bytes de código: Rust 45.6%, Python 24.6%, Go 15%, TypeScript 6.4%, Svelte 2.3%, JavaScript 1.8%
 
 ## Links
 
